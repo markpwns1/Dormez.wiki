@@ -24,27 +24,27 @@ console.print(y);
 ```
 Functions, tables, and templates may be defined normally:
 ```
-define myFunction = function {
+declare myFunction = function {
     // ...
 }
 
-define myTable = table {
+declare myTable = table {
     // ...
 }
 
-define myTemplate = template {
+declare myTemplate = template {
     // ...
 }
 ```
 Or using the shorthand version:
 ```
-define function myFunction {
+declare function myFunction {
     // ...
 }
-define table myTable {
+declare table myTable {
     // ...
 }
-define template myTemplate {
+declare template myTemplate {
     // ...
 }
 ```
