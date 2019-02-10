@@ -32,7 +32,7 @@ declare myTable = table {
     // ...
 }
 
-declare myTemplate = template {
+declare MyTemplate = template {
     // ...
 }
 ```
@@ -46,7 +46,7 @@ declare table myTable {
     // ...
 }
 
-declare template myTemplate {
+declare template MyTemplate {
     // ...
 }
 ```
