@@ -1,35 +1,46 @@
 Dormez tables are like Lua tables but immutable. Refer to the following example:
 
     declare position = table {
-        x = 5
-        y = 2
+        declare x = 5;
+        declare y = 2;
     }
 
 Alternatively, you can declare tables like this:
 ```
 declare table position {
-    x = 5
-    y = 2
+    declare x = 5;
+    declare y = 2;
 }
-
-As functions are simply a data type, a table can also contain functions:
+```
+A table can also contain functions:
 
     declare position = table {
-        x = 5,
-        y = 2,
+        declare x = 5;
+        declare y = 2;
         
-        myFunc = function {
+        declare myFunc = function : a, b, c {
             // whatever
         }
     }
     
+Functions inside tables can also be declared with this alternative syntax:
+
+    declare position = table {
+        declare x = 5;
+        declare y = 2;
+        
+        function myFunc : a, b, c {
+            // whatever
+        }
+    }
+
 Tables also act like classes, which means the `this` keyword is available inside table functions. Refer to the following example:
 
     declare position = table {
-        x = 5,
-        y = 2,
+        declare x = 5;
+        declare y = 2;
         
-        magnitude = function {
+        function magnitude {
             return math.sqrt(this.x ^ 2 + this.y ^ 2);
         }
     }
@@ -37,8 +48,8 @@ Tables also act like classes, which means the `this` keyword is available inside
 However, unlike Lua's tables, tables in Dormez are immutable, meaning you cannot add members to the table. The following would throw an exception:
 
     declare position = table {
-        x = 5,
-        y = 2
+        declare x = 5;
+        declare y = 2;
     }
     
     position.z = -7; // ERROR: Object does not contain member: z
@@ -46,8 +57,8 @@ However, unlike Lua's tables, tables in Dormez are immutable, meaning you cannot
 Obviously, trying to read a member that doesn't exist will also throw the same error:
 
     declare position = table {
-        x = 5,
-        y = 2
+        declare x = 5;
+        declare y = 2;
     }
     
     console.print(position.z == undefined); // ERROR: Object does not contain member: z
