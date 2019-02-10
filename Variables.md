@@ -1,5 +1,3 @@
-# Variables
-
 Variables in Dormez are declared using the `declare` keyword.
 ```
 declare x = 5;
