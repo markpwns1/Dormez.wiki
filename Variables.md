@@ -1,10 +1,10 @@
 # Variables
 
 Variables in Dormez are declared using the `declare` keyword.
-
-    declare x = 5;
-    declare y;
-
+```
+declare x = 5;
+declare y;
+```
 If a variable is not assigned a value when it is declared, its value will be `undefined`.
 
 Variables obey scoping rules identical to most other languages.
