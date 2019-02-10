@@ -36,11 +36,11 @@ When a value is not returned, a function will return `void`, which is technicall
 ### Function Scoping Rules
 Function scoping in Dormez is quite different than in most languages. The important part is that a function **is not** outside the scope that called it. Refer to the following example:
     
-    declare foo = function {
+    declare function foo {
         return x + y;
     }
     
-    declare bar = function {
+    declare function bar {
         declare x = 5;
         declare y = 10;
         console.print(foo());
@@ -50,7 +50,7 @@ Function scoping in Dormez is quite different than in most languages. The import
     
 This will print 15. This is because `x` and `y` are still in scope. But why are they still in scope? That's because in Dormez, all functions are basically treated as though they were just code appended where they are called. The code above can pretty much be considered to be the code below:
 
-    declare bar = function {
+    declare function bar {
         declare x = 5;
         declare y = 10;
         console.print(function { return x + y; }());
