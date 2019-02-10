@@ -8,19 +8,43 @@ declare y;
 If a variable is not assigned a value when it is declared, its value will be `undefined`.
 
 Variables obey scoping rules identical to most other languages.
+```
+// prints 5
+declare x = 5;
+{
+    console.print(x); 
+}
+```
+```
+// Throws an error
+{
+    declare y = 5;
+}
+console.print(y);
+```
+Functions, tables, and templates may be defined normally:
+```
+define myFunction = function {
+    // ...
+}
 
-    // prints 5
-    declare x = 5;
-    {
-        console.print(x); 
-    }
+define myTable = table {
+    // ...
+}
 
-    // Throws an error
-    {
-        declare y = 5;
-    }
-    console.print(y);
-
-Function and templates may be defined.
-
-    dec
+define myTemplate = template {
+    // ...
+}
+```
+Or using the shorthand version:
+```
+define function myFunction {
+    // ...
+}
+define table myTable {
+    // ...
+}
+define template myTemplate {
+    // ...
+}
+```
