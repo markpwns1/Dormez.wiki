@@ -33,6 +33,7 @@ You can also use return for flow control reasons:
     
 When a value is not returned, a function will return `void`, which is technically a primitive type, like C#'s `null`.
 
+### Function Scoping Rules
 Function scoping in Dormez is quite different than in most languages. The important part is that a function **is not** outside the scope that called it. Refer to the following example:
     
     declare foo = function {
