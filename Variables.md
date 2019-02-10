@@ -41,9 +41,11 @@ Or using the shorthand version:
 declare function myFunction {
     // ...
 }
+
 declare table myTable {
     // ...
 }
+
 declare template myTemplate {
     // ...
 }
