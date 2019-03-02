@@ -1,4 +1,4 @@
-Here is where Dormez strays from other languages somewhat. You cannot simply declare a function, but instead must assign a function to a variable. It's way more simple than it sounds. Here's an example:
+Functions in Dormez are mostly the same as in other languages as well. Here's an example:
 
     declare function exampleFunction {
         console.print("Hello world");
