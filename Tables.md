@@ -88,4 +88,4 @@ It is easy to see how you could utilize tables as instantiatable objects, especi
     
     declare position = Vector(5, 2);
 
-But Dormez has an alternative (sort of), which are templates.
+But Dormez has a proper alternative, which are templates.
