@@ -65,6 +65,13 @@ Obviously, trying to read a member that doesn't exist will also throw the same e
 
 Why doesn't it return `true`? Simple. `position.z` isn't undefined *because it doesn't exist*. So then how do you check if a table contains a member? You can't. Since tables in Dormez are static, they reliably have the same set of variables, so you would never need to check in the first place. Think about it, how often do you need to check if an object contains a member in C# or C++?
 
+Tables can also be indexed like an array to obtain their members, like so:
+```
+console.print(table["name"]);
+``` ```
+table["name"] = "abc123";
+```
+
 It is easy to see how you could utilize tables as instantiatable objects, especially if you're used to Lua. You *could* do this to create a 'class' of sorts:
 
     declare Vector = function of x, y {
