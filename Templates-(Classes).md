@@ -58,4 +58,4 @@ declare v = Vector3(1, 2, 3);
 console.print(v.toString()); // prints "1, 2, 3"
 ```
 
-As you can see, the child's `z` overrides the parent's `z` . Any members in a child that conflict with a parent's member always take precedence over the child. Furthermore, if you try to read any members that do not exist in a child, the Dormez interpreter will automatically search for it in the parent.
+As you can see, the child's `z` overrides the parent's `z` . Any members in a child that conflict with a parent's member always take precedence over the parent. Furthermore, if you try to read any members that do not exist in a child, the Dormez interpreter will automatically search for it in the parent.
