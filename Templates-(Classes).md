@@ -9,7 +9,7 @@ declare template Vector2 {
     // Let Z be an alias for Y, in case you're working on
     // an XZ plane and not an XY plane
     get z       { return this.y; }
-    set z : z   { this.y = y; }
+    set z : z   { this.y = z; }
     
     constructor : x, y {
         this.x = x;
