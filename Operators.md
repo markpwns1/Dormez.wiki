@@ -1,5 +1,7 @@
 All the standard operators (except bit manipulation) exist in Dormez.
 
+### =
+
 In Dormez, assignment returns a value, so things like this are possible:
 ```
 x = y = z = 5;
@@ -12,6 +14,7 @@ declare x = anyBoolean? 5 else 6;
 ```
 If `anyBoolean` were true, x would be assigned to 5, otherwise it would be assigned to 6.
 
+### or
 The `or` operator also has special behaviour, besides simply being a normal `or` operator. See the following examples:
 ```
 console.print(true or false); // returns true, as expected
@@ -24,3 +27,9 @@ declare number = console.prompt().toNumber();
 console.log(number or "Invalid input!"); 
 ```
 This code will either print out the number you typed in, or print out `Invalid input!`
+
+### ^
+The `^` is the exponent operator.
+```
+console.print(7^3); // prints "343"
+```
