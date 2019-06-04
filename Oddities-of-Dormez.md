@@ -2,7 +2,7 @@
 Anything syntactically correct is a statement. Take the following perfectly legal code for example:
 
     console.write("What is your name? ");
-    declare input = console.readLine();
+    declare input = console.prompt();
     7 + 8;
     console.print("Nice to meet you, " + input);
     
