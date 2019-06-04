@@ -87,7 +87,7 @@ The full list of operators that can be overloaded are the following:
 * `sub(other)`
 * `multiply(other)`
 * `divide(other)`
-* `negate()` -- unary operator `-`
+* `negate()` -- unary negative operator `-`
 * `mod(other)` -- modulus operator `%`
 * `exponent(other)` -- exponent operator `^`
 * `equals(other)`
