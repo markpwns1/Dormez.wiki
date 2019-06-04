@@ -34,7 +34,7 @@ To instantiate a Template, just call the Template as if it were a function, and 
 
 Be warned, constructors are just fancy functions. They can be called like any other function, even after instantiation, like this: `instance["constructor"](1, 2, 3);`
 
-## Inheritance
+### Inheritance
 
 Templates support inheritance, too. See the following example:
 
@@ -59,3 +59,40 @@ console.print(v.toString()); // prints "1, 2, 3"
 ```
 
 As you can see, the child's `z` overrides the parent's `z` . Any members in a child that conflict with a parent's member always take precedence over the parent. Furthermore, if you try to read any members that do not exist in a child, the Dormez interpreter will automatically search for it in the parent.
+
+### Operator overloading
+Templates support overloading any operator except indexers. Refer to the following example:
+
+    declare Vector = template {
+        x, y,
+        
+        constructor = function of x, y {
+            this.x = x;
+            this.y = y;
+        },
+        
+        add = function of other {
+            return Vector(this.x + other.x, this.y + other.y);
+        },
+        
+        sub = function of other {
+            return Vector(this.x - other.x, this.y - other.y);
+        }
+        
+        // ...
+    }
+
+The full list of operators that can be overloaded are the following:
+* `add(other)`
+* `sub(other)`
+* `multiply(other)`
+* `divide(other)`
+* `negate()` -- unary operator `-`
+* `mod(other)` -- modulus operator `%`
+* `exponent(other)` -- exponent operator `^`
+* `equals(other)`
+* `notEquals(other)`
+* `lessThan(other)`
+* `greaterThan(other)`
+
+Furthermore, `toString()` and `getType()` can also be overridden, though the latter is not recommended.
