@@ -2,7 +2,6 @@ Classes in Dormez are called Templates. This is because a Template is just an in
 
 ```
 declare template Vector2 {
-    
     with x;
     with y;
     
@@ -20,19 +19,38 @@ declare template Vector2 {
         return this.x.toString() + ", " + this.y.toString();
     }
 }
-
-declare v = Vector2(5, 0);
-v.z = 8;
-
-console.print(v.toString()); // will print "5, 8"
 ```
+The template can then be instantiated like this:
+```
+declare v = Vector(3, 4);
+```
+Any of the template's members can then be accessed:
+```
+console.print(v.x); // prints "3"
+```
+As you can see, Templates follow the exact same syntax and rules as tables. That's because they are tables. The template above is actually just a shortcut for the following code:
+```
+function Vector2 : x, y {
+    return table {
+        with x = x;
+        with y = y;
+    
+        // Let Z be an alias for Y, in case you're working on
+        // an XZ plane and not an XY plane
+        get z       { return this.y; }
+        set z : z   { this.y = z; }
+    
+        function toString {
+            return this.x.toString() + ", " + this.y.toString();
+        }
+    }
+}
+```
+The internal code for templates is literally just a call to the table declaration function. And yes, this does mean that tables are technically capable of constructors, getters, and setters. That means calling `Vector2(1, 2).getType()` will return `DTable`. This is by design.
 
-As you can see, Templates follow the exact same syntax and rules as tables. The internal code for templates is literally just a call to the table declaration function. And yes, this does mean that tables are technically capable of constructors, getters, and setters.
-There are no public and private fields in Templates (yet), but all fields are public by default. Like in some other languages, fields that are meant to be private have a prefix of `_` .
+There are no public and private fields in Templates (yet), but all fields are public by default. Like in some other languages, fields that are meant to be private should have a prefix of `_` .
 
-To instantiate a Template, just call the Template as if it were a function, and it will be instantiated and the constructor will automatically be called with the provided parameters.
-
-Be warned, constructors are just fancy functions. They can be called like any other function, even after instantiation, like this: `instance["constructor"](1, 2, 3);`
+Constructors are just fancy functions. They can be called like any other function, even after instantiation, like this: `instance["constructor"](1, 2, 3);`
 
 ### Inheritance
 
