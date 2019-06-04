@@ -68,7 +68,8 @@ Why doesn't it return `true`? Simple. `position.z` isn't undefined *because it d
 Tables can also be indexed like an array to obtain their members, like so:
 ```
 console.print(table["name"]);
-``` ```
+```
+```
 table["name"] = "abc123";
 ```
 
