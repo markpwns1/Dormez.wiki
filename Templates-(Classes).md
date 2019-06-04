@@ -32,4 +32,30 @@ There are no public and private fields in Templates (yet), but all fields are pu
 
 To instantiate a Template, just call the Template as if it were a function, and it will be instantiated and the constructor will automatically be called with the provided parameters.
 
-Be warned, constructors are just fancy functions. They can be called like any other function, even after instantiation like this: `instance["constructor"](1, 2, 3);`
+Be warned, constructors are just fancy functions. They can be called like any other function, even after instantiation, like this: `instance["constructor"](1, 2, 3);`
+
+## Inheritance
+
+Templates support inheritance, too. See the following example:
+
+```
+declare template Vector3 extending Vector2 {
+
+    with z;
+    
+    constructor : x, y, z {
+        base(x, y);
+        this.z = z;
+    }
+    
+    function toString {
+        return base.toString() + ", " + this.z;
+    }
+}
+
+declare v = Vector3(1, 2, 3);
+
+console.print(v.toString()); // prints "1, 2, 3"
+```
+
+As you can see, the child's `z` overrides the parent's `z` . Any members in a child that conflict with a parent's member always take precedence over the child. Furthermore, if you try to read any members that do not exist in a child, the Dormez interpreter will automatically search for it in the parent.
