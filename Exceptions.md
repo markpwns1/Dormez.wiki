@@ -11,10 +11,11 @@ You may also capture the message, line, and column of the exception.
 try {
     asdf
 } catch : message, line, column {
-    console.print("Error! " + message + " on line " + line + ", column " + column);
+    console.print("Error!\n'" + message + "' on line " + line + ", column " + column);
 }
 ```
 This will print the following:
 ```
-Error! Variable does not exist in this scope: asdf on line 29, column 4
+Error!
+'Variable does not exist in this scope: asdf' on line 29, column 4
 ```
