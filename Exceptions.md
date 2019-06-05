@@ -19,3 +19,11 @@ This will print the following:
 Error!
 'Variable does not exist in this scope: asdf' on line 29, column 4
 ```
+You can also throw your own exceptions with the `throw` keyword. For example:
+```
+try {
+    throw "THIS CODE HAS BEEN SABOTAGED";
+} catch {
+    throw "NOT EVEN A TRY-CATCH BLOCK CAN SAVE YOU NOW";
+}
+```
