@@ -10,8 +10,8 @@ You may also capture the message, line, and column of the exception.
 ```
 try {
     asdf
-} catch : message, line, column {
-    console.print("Error!\n'" + message + "' on line " + line + ", column " + column);
+} catch : exception, line, column {
+    console.print("Error!\n'" + exception.toString() + "' on line " + line + ", column " + column);
 }
 ```
 This will print the following:
@@ -26,4 +26,9 @@ try {
 } catch {
     throw "NOT EVEN A TRY-CATCH BLOCK CAN SAVE YOU NOW";
 }
+```
+And it will show in console:
+```
+FATAL ERROR @ ln xx, col xx: NOT EVEN A TRY-CATCH BLOCK CAN SAVE YOU NOW
+```
 ```
